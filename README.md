@@ -89,7 +89,7 @@ Sources: the plant register is powerplantmatching (Gotzens et al. 2019) as used 
 | `mc_carbon` | €/MWh | heat rate × emission factor × EUA price |
 | `mc` | €/MWh | total marginal cost |
 
-The fuel prices are the TTF day-ahead price for gas (all countries), API2 CIF ARA for hard coal (24 MMBtu/t, 1.0813 USD/EUR) and fixed lignite costs (Germany 0.83 €/GJ, other countries 2.5 €/GJ). The EUA price is the daily EU ETS price. With `mc_carbon`, `ef_t_per_mwh_el` from the unit table gives back the daily EUA price, and `mc_fuel` with the heat rate the fuel price.
+The fuel prices are the TTF day-ahead price for gas (all countries), API2 CIF ARA for hard coal (24 MMBtu/t) and fixed lignite costs (Germany 0.83 €/GJ, other countries 2.5 €/GJ). The EUA price is the daily EU ETS price.
 
 ### `mc_summary.csv`, `mc_lignite_by_country.csv`
 Capacity-weighted averages over each year (column `year`) by technology (hard coal, lignite, gas combined cycle, gas open-cycle turbine, gas steam turbine, gas engines) and, for lignite, by country: heat rate (mean, min, max), efficiency, emission factor, fuel, carbon and total cost, and the share of capacity with an age-adjusted heat rate.
@@ -121,8 +121,5 @@ Observed values are ENTSO-E Transparency Platform data for the same hour (not in
 | Wind and solar day-ahead forecasts (14.1.D) | ENTSO-E Transparency Platform | day-ahead wind / solar |
 | Cross-border physical flows (12.1.G) | ENTSO-E Transparency Platform | border limits, flows to excluded countries |
 | Day-ahead prices (12.1.D) | ENTSO-E Transparency Platform | comparison |
-| TTF gas, API2 coal, EUA prices | **[to fill in: providers]** | marginal costs (included as `mc_daily`) |
+| TTF gas, API2 coal, EUA prices | | marginal costs (included as `mc_daily`) |
 | Demand raster | **[to fill in]** | demand shares (included in `nodes.csv`) |
-
-## Citation
-**[to fill in: paper citation; Zenodo DOI of this release]**
