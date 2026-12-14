@@ -1,8 +1,6 @@
-# Model inputs: European nodal electricity market model, 2023–2025
+# Model inputs 2023–2025
 
-This folder holds the inputs of the nodal (LMP) model as the model uses them, after all processing. It accompanies the paper's appendix ("Modelling assumptions", `appendix_assumptions.tex`), which describes how each table was built.
-
-It does **not** hold the hourly ENTSO-E series (generation, load, forecasts, flows, prices). Those come directly from the ENTSO-E Transparency Platform; see "Data not included" below. Fuel and carbon price series are not included either. The daily marginal cost of every fossil unit is included instead.
+Hourly ENTSO-E series (generation, load, forecasts, flows, prices) not included, this data comes directly from the ENTSO-E Transparency Platform. Fuel and carbon price series not included either. Daily marginal costs of all fossil-fired units included.
 
 All files are CSV (UTF-8, comma-separated, `.` decimal). `mc_daily.csv.gz` is gzip-compressed. Every file covers 2023–2025.
 
@@ -30,8 +28,6 @@ All files are CSV (UTF-8, comma-separated, `.` decimal). `mc_daily.csv.gz` is gz
 | `voltage_kv` | kV | voltage level |
 | `demand_share_<year>` | share | the bus's share of its country's hourly demand |
 
-The demand share comes from a raster of electricity demand (total demand, 2019) intersected with the buses' service areas (the method is in the paper). Shares are then capped: a bus keeps at most 0.7 × the capacity of its connections at the country's peak hour, and the excess goes to buses within 50 km. The shares of each country sum to 1. They are static within a year.
-
 ### `network/branches.csv`
 | Column | Unit | Description |
 |---|---|---|
@@ -42,14 +38,13 @@ The demand share comes from a raster of electricity demand (total demand, 2019) 
 | `rating_mw` | MW | thermal limit used in the model, after all adjustments |
 | `susceptance_s_380kv` | S | susceptance on the 380 kV base: min(1/(x·length), 1) per circuit × circuits × (U/380)² for lines; S_n/(0.1·380²) for transformers; 0.5 for HVDC links and converters |
 
-Parallel elements between the same two buses are merged into one branch (ratings and susceptances add up). HVDC links are modelled as branches with a fixed susceptance, so the Nordic and Baltic systems and Continental Europe form one network with one power balance. The source network is the OSM-based European high-voltage grid (220 kV and above) of Xiong et al. (2025), prepared for PyPSA-Eur **[to fill in: Zenodo record, version, ODbL attribution]**. The United Kingdom, Ireland and Croatia are excluded; their buses and branches are not in the files.
+Parallel elements between the same two buses are merged into one branch (ratings and susceptances add up). HVDC links are modelled as branches with a fixed susceptance. The source network is the PyPSA-EUR.
 
 The network is the same in all three years.
 
 ## Power plants
 
 ### `plants/units.csv`
-One row per unit in the model in at least one year; `in_2023`, `in_2024`, `in_2025` say which. The 2023 fleet also has five nuclear plants that the register dates as retired in 2023: the German reactors Emsland, Isar and Neckarwestheim (closed April 2023), and Blayais and St Laurent in France. Stations with unit data in the Global Energy Monitor trackers are split into their generating units (names ending in ` #1`, ` #2`, …; `station` gives the original station).
 
 | Column | Unit | Description |
 |---|---|---|
@@ -81,7 +76,7 @@ One row per unit in the model in at least one year; `in_2023`, `in_2024`, `in_20
 - `gem_country_mean`, `class_default`: coal units without a match: the country's capacity-weighted mean, or the Sargent & Lundy default.
 - `+override`: set in the plant corrections (Estonian oil shale: 33% efficiency, 101 tCO₂/TJ, 1.5 €/GJ).
 
-Sources: the plant register is powerplantmatching (Gotzens et al. 2019) as used by PyPSA-Eur **[to fill in: version]**, with the corrections listed in the appendix. Unit data come from the Global Energy Monitor Global Coal Plant Tracker and Global Oil and Gas Plant Tracker (CC BY 4.0) **[to fill in: release dates]**.
+Sources: the plant register is powerplantmatching (Gotzens et al. 2019) as used by PyPSA-Eur. Unit data come from the Global Energy Monitor Global Coal Plant Tracker and Global Oil and Gas Plant Tracker.
 
 ## Marginal costs
 
@@ -97,7 +92,7 @@ Sources: the plant register is powerplantmatching (Gotzens et al. 2019) as used 
 The fuel prices are the TTF day-ahead price for gas (all countries), API2 CIF ARA for hard coal (24 MMBtu/t, 1.0813 USD/EUR) and fixed lignite costs (Germany 0.83 €/GJ, other countries 2.5 €/GJ). The EUA price is the daily EU ETS price. With `mc_carbon`, `ef_t_per_mwh_el` from the unit table gives back the daily EUA price, and `mc_fuel` with the heat rate the fuel price.
 
 ### `mc_summary.csv`, `mc_lignite_by_country.csv`
-Capacity-weighted averages over each year (column `year`) by technology (hard coal, lignite, gas combined cycle, gas open-cycle turbine, gas steam turbine, gas engines) and, for lignite, by country: heat rate (mean, min, max), efficiency, emission factor, fuel, carbon and total cost, and the share of capacity with an age-adjusted heat rate. These are the numbers of the appendix tables.
+Capacity-weighted averages over each year (column `year`) by technology (hard coal, lignite, gas combined cycle, gas open-cycle turbine, gas steam turbine, gas engines) and, for lignite, by country: heat rate (mean, min, max), efficiency, emission factor, fuel, carbon and total cost, and the share of capacity with an age-adjusted heat rate.
 
 ## Dispatch constraints
 
