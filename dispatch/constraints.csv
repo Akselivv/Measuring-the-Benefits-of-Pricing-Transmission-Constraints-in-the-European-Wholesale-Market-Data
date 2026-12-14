@@ -5,7 +5,7 @@ network,plant_hv_bus,1000,stations >= this many MW connect to the highest-voltag
 network,transformer_x_pu,0.1,"transformer reactance, per unit of its rating"
 network,parallel_lines,sum,sum: all circuits between two buses count
 network,dc_links,ac,"ac: HVDC links as branches with susceptance 0.5 S, limited to their rating"
-network,converter_capacity,10000,MW rating of converter branchesnetwork,capacity_floor,missing,missing: only elements without a rating get min_line_capacity; all: every element at least that
+network,converter_capacity,10000,MW rating of converter branches
 network,min_line_capacity,600,MW
 network,cable_mva,1000,MVA per circuit cap for AC cables at >= 300 kV
 demand,demand_scope,model_countries,model_countries: hourly demand = observed generation of the model countries
