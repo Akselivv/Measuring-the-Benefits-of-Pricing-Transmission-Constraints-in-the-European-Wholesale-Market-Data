@@ -5,36 +5,21 @@ network,plant_hv_bus,1000,stations >= this many MW connect to the highest-voltag
 network,transformer_x_pu,0.1,"transformer reactance, per unit of its rating"
 network,parallel_lines,sum,sum: all circuits between two buses count
 network,dc_links,ac,"ac: HVDC links as branches with susceptance 0.5 S, limited to their rating"
-network,converter_capacity,10000,MW rating of converter branches
-network,capacity_floor,missing,missing: only elements without a rating get min_line_capacity; all: every element at least that
+network,converter_capacity,10000,MW rating of converter branchesnetwork,capacity_floor,missing,missing: only elements without a rating get min_line_capacity; all: every element at least that
 network,min_line_capacity,600,MW
 network,cable_mva,1000,MVA per circuit cap for AC cables at >= 300 kV
-network,element_caps,Lithuania Poland AC line 500 cap; France Italy DC line 600 set,"individual element ratings (cap: at most; set: exactly), MW"
-network,border_caps,mode = month_max; slack_mw = 100,per border and hour: flow within the month's highest observed flow (per direction) + slack
 demand,demand_scope,model_countries,model_countries: hourly demand = observed generation of the model countries
-demand,exclude_countries,"United Kingdom, Ireland, Croatia",left out of the model
-demand,demand_cap,0.7,a bus keeps at most this x its connection capacity at the country's peak; the rest moves
-demand,demand_cap_km,50,km within which excess demand moves
 supply,ramp,Lignite = 0.2; Hard Coal = 0.2; Natural Gas = 0.4,share of capacity per hour
 supply,min_load,Lignite = 0.4; Hard Coal = 0.3,share of committed capacity (real-time stage)
 supply,committed_fuels,"Lignite, Hard Coal",units tied to their day-ahead commitment
-supply,block_mw,500,stations without unit data committed in blocks of at most this many MW
 supply,commit_threshold,0.01,committed if day-ahead output >= this share of capacity
-supply,uncommitted,penalty,penalty: uncommitted units may run at MC + emergency_penalty (dispatch only)
-supply,emergency_penalty,1000,EUR/MWh
-supply,mingen_penalty,1000,EUR/MWh below minimum load
 supply,nuclear_band,"0.9, 1","national nuclear output within band x observed, per hour"
 supply,nuclear_headroom,0.02,"below the month's peak hour, up to observed x (1 + this), never above the peak"
 supply,hydro_budget,TRUE,reservoir hydro: national daily energy <= observed daily energy
-supply,hydro_budget_mc,0,EUR/MWh offer of reservoir hydro under the budget
-supply,ror_mode,observed,run-of-river at observed output (Swedish run-of-river treated as reservoir)
+supply,ror_mode,observed,run-of-river at observed output
 supply,must_run_observed,"Oil, Waste, Bioenergy","fuels at observed national output, split over units by capacity"
 supply,fossil_cap,TRUE,hard coal / lignite per country and hour <= slack_factor x the month's highest observed hour
-supply,coal_budget,0.5,hard coal of all countries per day <= (1 + this) x observed
 supply,res_local,1,wind / solar at each bus <= this x its share of observed output
-supply,pumped_storage,observed,"per country and hour: net output in [0, slack_factor x observed] when generating; = slack_factor x observed when pumping"
-supply,slack_factor,1.1,slack on observed-based limits
-supply,default_mc,Hard Coal = 50; Nuclear = 5; Hydro = 5; Lignite = 35; Natural Gas = 55; Solid Biomass = 10; Oil = 200; Other = 50; Solar = -20; Wind = -5; Geothermal = -5; Waste = 10; Biogas = 10,EUR/MWh of units without estimated MC
 market,forecast_load,TRUE,day-ahead stage uses the load forecast
 market,forecast_res,TRUE,day-ahead stage uses wind / solar forecasts
 market,link_days,none,first hour ramp-linked to the previous day
