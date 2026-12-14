@@ -3,7 +3,7 @@ network,ptdf_cutoff,0.02,PTDF entries with absolute value below this are set to 
 network,susceptance,per_unit,per_unit: line susceptance scaled by (U/380 kV)^2; transformers x = transformer_x_pu on own rating
 network,plant_hv_bus,1000,stations >= this many MW connect to the highest-voltage bus of their substation
 network,transformer_x_pu,0.1,"transformer reactance, per unit of its rating"
-network,parallel_lines,sum,sum: all circuits between two buses count
+network,parallel_lines,sum,sum (all circuits between two buses)
 network,dc_links,ac,"ac: HVDC links as branches with susceptance 0.5 S, limited to their rating"
 network,converter_capacity,10000,MW rating of converter branches
 network,min_line_capacity,600,MW
@@ -22,6 +22,5 @@ supply,fossil_cap,TRUE,hard coal / lignite per country and hour <= slack_factor 
 supply,res_local,1,wind / solar at each bus <= this x its share of observed output
 market,forecast_load,TRUE,day-ahead stage uses the load forecast
 market,forecast_res,TRUE,day-ahead stage uses wind / solar forecasts
-market,link_days,none,first hour ramp-linked to the previous day
 market,price_limits,floor = -500; cap = 4000,EUR/MWh
 market,demand_reallocation_factor,1,share of bus demand that reallocation units may move (feasibility)
