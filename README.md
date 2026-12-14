@@ -100,7 +100,7 @@ Capacity-weighted averages over each year (column `year`) by technology (hard co
 Columns: `group` (network, demand, supply, market), `parameter`, `value`, `description`. The settings are the same in all three years. The main ones:
 
 - **Ramp limits:** 20% of capacity per hour for hard coal and lignite; 40% for gas.
-- **Commitment (two-stage):** coal and lignite units are committed in the day-ahead stage (with forecast load and wind/solar). In real time they run between their minimum load (hard coal 30%, lignite 40%) and capacity if committed. Stations without unit data are committed in blocks of at most 500 MW.
+- **Commitment (two-stage):** coal and lignite units are committed in the day-ahead stage (with forecast load and wind/solar). In real time they run between their minimum load (hard coal 30%, lignite 40%) and capacity if committed.
 - **Nuclear:** 90–100% of observed national output each hour, with 2% headroom below the month's peak.
 - **Hydro:** reservoir hydro's daily energy at most the observed one, per country. Run-of-river at observed output. Pumped storage within the observed national net output each hour.
 - **Wind and solar:** at most observed output, curtailable.
@@ -109,17 +109,4 @@ Columns: `group` (network, demand, supply, market), `parameter`, `value`, `descr
 - **Borders:** each border's flow within the month's highest observed flow in each direction, plus 100 MW.
 - **Prices:** −500 to 4000 €/MWh.
 
-Observed values are ENTSO-E Transparency Platform data for the same hour (not included here).
-
-## Data not included
-
-| Data | Source | Use |
-|---|---|---|
-| Actual generation per production type (16.1.B&C) | ENTSO-E Transparency Platform | demand, hydro, nuclear, wind, solar and must-run limits; comparison |
-| Actual generation per unit (16.1.A) | ENTSO-E Transparency Platform | comparison |
-| Total load and day-ahead forecast (6.1.A, 6.1.B) | ENTSO-E Transparency Platform | day-ahead demand |
-| Wind and solar day-ahead forecasts (14.1.D) | ENTSO-E Transparency Platform | day-ahead wind / solar |
-| Cross-border physical flows (12.1.G) | ENTSO-E Transparency Platform | border limits, flows to excluded countries |
-| Day-ahead prices (12.1.D) | ENTSO-E Transparency Platform | comparison |
-| TTF gas, API2 coal, EUA prices | | marginal costs (included as `mc_daily`) |
-| Demand raster | **[to fill in]** | demand shares (included in `nodes.csv`) |
+Hourly observed values are from ENTSO-E Transparency Platform (not included here).
